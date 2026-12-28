@@ -986,13 +986,34 @@ function startVoice() {
   recognition.start();
 }
 
+let _vmVoices = [];
+function loadVoices() { try { _vmVoices = window.speechSynthesis ? speechSynthesis.getVoices() : []; } catch (e) {} }
+function pickHindiVoice() {
+  const prefs = [/google.*(hindi|हिन्दी)/i, /hi[-_]IN/i, /hindi/i, /hi[-_]/i];
+  for (const re of prefs) {
+    const v = _vmVoices.find((x) => re.test(x.name) || re.test(x.lang));
+    if (v) return v;
+  }
+  return null;
+}
+
 async function speak(text) {
+  // 1) server TTS (Sarvam / ElevenLabs) — best quality when configured
   try {
     const r = await api("/api/voice/tts", { method: "POST", body: JSON.stringify({ text }) });
     if (r && r.url) { new Audio(r.url).play().catch(() => {}); return; }
   } catch (e) { /* browser TTS fallback */ }
-  if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(text); u.lang = "hi-IN"; speechSynthesis.speak(u); }
+  // 2) browser voice — pick the best Hindi voice available (Google हिन्दी on Chrome)
+  if (!window.speechSynthesis) return;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  const u = new SpeechSynthesisUtterance(text);
+  const v = pickHindiVoice();
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "hi-IN"; }
+  u.rate = 1.02; u.pitch = 1.0;
+  speechSynthesis.speak(u);
 }
+
+if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 
 /* ───────────────────────── start ───────────────────────── */
 if (!window.__FILE_MODE__) {
