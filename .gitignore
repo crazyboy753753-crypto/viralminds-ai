@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Runtime data
+*.db
+*.db-wal
+*.db-shm
+media/reels/*
+media/thumbs/*
+media/audio/*
+media/images/*
+media/.tmp/*
+media/music/*.mp3
+media/music/*.wav
+
+# Secrets
+.env
+
+# Keep example files
+!media/music/catalog.example.json
+!media/reels/.gitkeep
+!media/thumbs/.gitkeep

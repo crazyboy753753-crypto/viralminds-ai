@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Upbeat Groove (replace with your own licensed track)",
+    "artist": "Your Licensed Library",
+    "license": "royalty_free",
+    "mood": "energetic",
+    "bpm": 120,
+    "platforms": [
+      "instagram",
+      "youtube",
+      "facebook"
+    ],
+    "file": "upbeat_groove.mp3"
+  },
+  {
+    "name": "Dark Mystery Pulse (replace)",
+    "artist": "Your Licensed Library",
+    "license": "royalty_free",
+    "mood": "suspense",
+    "bpm": 90,
+    "platforms": [
+      "instagram",
+      "youtube",
+      "facebook"
+    ],
+    "file": "dark_mystery.mp3"
+  }
+]
