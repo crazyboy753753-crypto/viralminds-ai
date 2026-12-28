@@ -2,7 +2,7 @@ FROM python:3.12-slim
 
 # ffmpeg is required for the reel pipeline; fonts for Indic scripts
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ffmpeg fonts-lohit-deva fonts-lohit-tam fonts-lohit-tel fonts-lohit-ben \
+    ffmpeg fonts-lohit-deva fonts-lohit-taml fonts-lohit-telu fonts-lohit-beng-bengali \
     fonts-lohit-gujr fonts-lohit-guru fonts-lohit-orya fonts-lohit-knda fonts-lohit-mlym \
     fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
