@@ -282,3 +282,14 @@ and a `*.up.railway.app` URL — no card needed.
 6. Open the URL → **Create account** (anyone can sign up; every user gets their own workspace).
 
 Old reel videos are auto-cleaned (last 12 kept) so storage doesn't fill up.
+
+
+## Free plan par kya-kya chalta hai
+
+- App, signup/login, Content DNA, ideas, Video Studio (ffmpeg render), chat, trends, reports — sab chalta hai.
+- Video render single-thread (`-threads 1`) hai taaki 512 MB RAM me fit ho jaye.
+- Purani reels ki files auto-delete hoti hain (last 8 reels rehti hain) — disk nahi bharta.
+- Free instance idle par so jata hai, isliye 07:00 ka auto-run miss ho sakta hai. Iske liye:
+  - Render/Railway → Environment me `CRON_TOKEN` = koi lamba random text daalo.
+  - cron-job.org (free) par ek daily job banao: `POST https://<your-url>/api/cron/daily?token=<CRON_TOKEN>` at 07:00 Asia/Kolkata.
+  - Ye call sleeping instance ko jagati hai aur daily workflow chala deti hai.

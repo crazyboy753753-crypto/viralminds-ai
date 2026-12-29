@@ -385,7 +385,7 @@ def _render_single_pass(images, durations, ass_path, audio_path, out_path, work)
         "-filter_complex", ";".join(parts),
         "-map", "[vout]", "-map", f"{n}:a",
         "-c:v", "libx264", "-preset", "ultrafast", "-crf", "25", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "128k", "-shortest", str(out_path),
+        "-threads", "1", "-c:a", "aac", "-b:a", "128k", "-shortest", str(out_path),
     ]
     _run(cmd, cwd=str(work))
     return out_path

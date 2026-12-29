@@ -135,3 +135,22 @@ def demo_seed(user: User = Depends(get_current_user), db: Session = Depends(get_
     from ..demo import seed_demo
 
     return seed_demo(db, user)
+
+
+@router.post("/cron/daily")
+def cron_daily(token: str = "", db: Session = Depends(get_db)):
+    """External cron trigger (free hosts sleep, so the in-process 7AM scheduler may miss).
+    Call this from cron-job.org / GitHub Actions at 07:00 IST with ?token=<CRON_TOKEN>.
+    It also wakes a sleeping free instance."""
+    from ..config import settings
+
+    if not settings.cron_token or token != settings.cron_token:
+        raise HTTPException(403, "Bad or missing cron token")
+    from ..engines import daily
+
+    users = db.scalars(select(User)).all()
+    out = []
+    for u in users:
+        run = daily.run_daily_workflow(db, u.id, force=False, trigger="cron")
+        out.append({"user_id": u.id, "job_id": run.id, "status": run.status, "stage": run.stage})
+    return {"ok": True, "users": len(users), "runs": out}

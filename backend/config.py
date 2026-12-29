@@ -90,6 +90,7 @@ class Settings:
     image_model: str = os.environ.get("IMAGE_MODEL", "")
 
     notify_webhook_url: str = os.environ.get("NOTIFY_WEBHOOK_URL", "")
+    cron_token: str = os.environ.get("CRON_TOKEN", "")
 
     # ── capability reporting ─────────────────────────────────────────────
     def capabilities(self) -> dict:
@@ -102,6 +103,7 @@ class Settings:
             "meta_oauth": bool(self.meta_app_id and self.meta_app_secret),
             "image_gen": self.image_provider not in ("", "none") and bool(self.image_api_key),
             "notify_webhook": bool(self.notify_webhook_url),
+            "cron_token": bool(self.cron_token),
             "demo_mode": self.demo_mode,
         }
 

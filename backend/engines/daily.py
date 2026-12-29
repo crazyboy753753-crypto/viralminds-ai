@@ -73,7 +73,7 @@ def create_reel_from_idea(session, user_id: int, idea: ContentIdea) -> Reel:
     return reel
 
 
-def cleanup_old_media(session, user_id: int, keep: int = 12) -> int:
+def cleanup_old_media(session, user_id: int, keep: int = 8) -> int:
     """Delete video/thumb files of older reels so storage doesn't fill up."""
     from pathlib import Path
 
