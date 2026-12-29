@@ -73,6 +73,30 @@ def create_reel_from_idea(session, user_id: int, idea: ContentIdea) -> Reel:
     return reel
 
 
+def cleanup_old_media(session, user_id: int, keep: int = 12) -> int:
+    """Delete video/thumb files of older reels so storage doesn't fill up."""
+    from pathlib import Path
+
+    reels = session.scalars(
+        select(Reel).where(Reel.user_id == user_id).order_by(Reel.created_at.desc())
+    ).all()
+    removed = 0
+    for r in reels[keep:]:
+        for fp in (r.video_path, r.thumb_path):
+            if fp:
+                try:
+                    Path(fp).unlink(missing_ok=True)
+                except Exception:  # noqa: BLE001
+                    pass
+        if r.video_path or r.thumb_path:
+            r.video_path = ""
+            r.thumb_path = ""
+            removed += 1
+    if removed:
+        session.commit()
+    return removed
+
+
 def build_reel(session, reel: Reel, job=None) -> dict:
     """Render + inspect one reel, then create the approval request.
 
@@ -112,6 +136,10 @@ def build_reel(session, reel: Reel, job=None) -> dict:
         f"{reel.title} · {reel.duration_sec:.0f}s · Quality {q['score']}/100. Should I publish it?",
         reel_id=reel.id,
     )
+    try:
+        cleanup_old_media(session, reel.user_id)
+    except Exception:  # noqa: BLE001 — cleanup must never break a build
+        pass
     return {"reel_id": reel.id, "duration_sec": reel.duration_sec, "quality": q, **res}
 
 

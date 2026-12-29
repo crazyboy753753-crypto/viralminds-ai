@@ -262,3 +262,23 @@ python tests/test_pipeline.py   # real ffmpeg render + quality check (~30 s)
   reels + browser voice), add paid AI only where it improves output.
 - No guaranteed virality is promised — the system optimises for retention, engagement
   and consistency, and reports what actually happened.
+
+
+## Deploy on Railway (free plan, more disk than Render)
+
+Railway's Free plan gives $5 of usage a month, 0.5 GB RAM / 1 vCPU, one 0.5 GB volume
+and a `*.up.railway.app` URL — no card needed.
+
+1. railway.app → login with GitHub → **New Project** → **Deploy from GitHub repo** → pick `viralminds-ai`
+2. Railway reads the `Dockerfile` automatically (ffmpeg + fonts included).
+3. **Settings → Volumes** → add a volume, mount path `/data`.
+4. **Variables** → add:
+   - `SECRET_KEY` = any long random string
+   - `TIMEZONE` = `Asia/Kolkata`
+   - `DEMO_MODE` = `true`
+   - `DATABASE_URL` = `sqlite:////data/viralmind.db`
+   - `VIRALMIND_MEDIA_DIR` = `/data/media`
+5. **Settings → Networking → Generate Domain** → your public URL.
+6. Open the URL → **Create account** (anyone can sign up; every user gets their own workspace).
+
+Old reel videos are auto-cleaned (last 12 kept) so storage doesn't fill up.
